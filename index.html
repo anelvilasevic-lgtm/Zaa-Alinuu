@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Flowy Hearts Cinematic</title>
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:380px;
+  padding:35px 25px;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(14px);
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+button{
+  width:100%;
+  padding:18px;
+  font-size:22px;
+  border:none;
+  border-radius:40px;
+  background:#ff6fa5;
+  color:white;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:active{
+  transform:scale(0.96);
+  background:#ff4f91;
+}
+
+.heart{
+  position:absolute;
+  animation:flow 3s ease-out forwards;
+}
+
+@keyframes flow{
+  0%{ transform: scale(0); opacity:1; }
+  100%{ transform: translate(var(--x), var(--y)) scale(var(--s)); opacity:0; }
+}
+
+img, video{
+  width:90%;
+  max-width:420px;
+  border-radius:20px;
+  display:block;
+  margin:0 auto;
+  opacity:0;
+  transition: opacity 3s ease;
+}
+
+video{ margin-top:10px; }
+</style>
+</head>
+<body>
+
+<div class="container" id="box">
+  <button id="btn">KLICK ME!</button>
+</div>
+
+<div id="explosion"></div>
+
+<img src="slika.jpg" id="img">
+<video src="video.mp4" id="vid" controls playsinline></video>
+
+<script>
+const btn = document.getElementById("btn");
+const box = document.getElementById("box");
+const explosion = document.getElementById("explosion");
+const img = document.getElementById("img");
+const vid = document.getElementById("vid");
+
+btn.onclick = () => {
+  box.classList.add("hidden");
+
+  const btnRect = btn.getBoundingClientRect();
+  const centerX = btnRect.left + btnRect.width/2;
+  const centerY = btnRect.top + btnRect.height/2;
+
+  // 500 crvenih srcadi flowy
+  for(let i=0;i<500;i++){
+    const h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+
+    const size = 15 + Math.random()*25;
+    h.style.fontSize = size + "px";
+    h.style.setProperty("--s", (0.5 + Math.random()*0.8));
+
+    h.style.left = centerX + "px";
+    h.style.top = centerY + "px";
+
+    const rangeX = window.innerWidth*1.5;
+    const rangeY = window.innerHeight*1.5;
+    h.style.setProperty("--x", `${(Math.random()-0.5)*rangeX}px`);
+    h.style.setProperty("--y", `${(Math.random()-0.5)*rangeY}px`);
+
+    h.style.color = "#ff0000";
+
+    explosion.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+
+  // Slika fade-in nakon 3s eksplozije
+  setTimeout(()=>{
+    img.style.opacity=1;
+  },3000);
+
+  // Slika stoji 3s, fade-out
+  setTimeout(()=>{
+    img.style.opacity=0;
+  },6000);
+
+  // Video fade-in nakon fade-out slike
+  setTimeout(()=>{
+    vid.style.opacity=1;
+    vid.play();
+  },6000);
+
+  // Opcionalno fade-out video na kraju (npr 10s)
+  // setTimeout(()=>{ vid.style.opacity=0; }, 16000);
+}
+</script>
+
+</body>
+</html>
